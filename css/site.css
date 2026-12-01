@@ -748,3 +748,27 @@ nav.main a.cur::after{transform:none}
 /* בטלפון יש חיתוך נפרד (רחב, קרוב לפנים), אז הוא ממורכז */
 @media (max-width:960px){ .portrait img{object-position:center center} }
 .portrait picture{display:contents}
+
+/* כרטיס המבדק בפתיחה: ״חינם״ כחותמת, מה מקבלים כרשימת תיבות, והקריאה לפעולה ככפתור */
+.freecard.hot{max-width:520px;padding:22px 24px 22px;gap:8px;box-shadow:-6px 6px 0 var(--ink)}
+.freecard.hot .stamp{position:absolute;top:-14px;inset-inline-start:20px;background:var(--forest);color:var(--on-forest);font:700 15px/1 var(--body);letter-spacing:.08em;padding:8px 14px;transform:rotate(-3deg)}
+.freecard.hot .k{color:var(--graphite);margin-top:4px}
+.freecard.hot .d{font-size:15px;color:var(--graphite);margin-top:2px}
+.freecard.hot .gets{display:grid;gap:8px;margin:2px 0 6px}
+.freecard.hot .gets span{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500;color:var(--ink)}
+.freecard.hot .gets i{flex:none;width:18px;height:18px;border:var(--frame);position:relative}
+.freecard.hot .gets i::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:10px;border:solid var(--forest);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.freecard.hot .go{justify-content:space-between;min-height:50px;padding:0 20px;margin-top:6px;background:var(--forest);color:var(--on-forest);text-decoration:none;font-size:17px;border-radius:var(--radius)}
+@media (hover:hover){
+  .freecard.hot:hover{background:var(--card)}
+  .freecard.hot:hover .go{background:var(--ink)}
+}
+.freecard.hot:active{transform:translate(-3px,3px);box-shadow:-3px 3px 0 var(--ink)}
+@media (max-width:560px){
+  .freecard.hot{padding:22px 18px 18px;box-shadow:-4px 4px 0 var(--ink)}
+  .freecard.hot .gets span{font-size:16px}
+}
+/* בפתיחה המבדק ראשון, ובדיקת ההתאמה כשורה שקטה מתחתיו */
+.fitlink{font-weight:500;color:var(--ink-2);text-decoration:none}
+.fitlink u{text-underline-offset:5px;text-decoration-thickness:1.5px;color:var(--ink)}
+.fitlink .arr{font-family:var(--display)}
