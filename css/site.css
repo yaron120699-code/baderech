@@ -772,3 +772,9 @@ nav.main a.cur::after{transform:none}
 .fitlink{font-weight:500;color:var(--ink-2);text-decoration:none}
 .fitlink u{text-underline-offset:5px;text-decoration-thickness:1.5px;color:var(--ink)}
 .fitlink .arr{font-family:var(--display)}
+/* כניסת הכרטיס בפתיחה: אחרי הכותרת, לאט, והחותמת ״נוחתת״ בסוף. בלי JS או עם reduced-motion אין כאן שום אנימציה */
+.js-motion .hero .txt>.freecard.hot{transform:translateY(22px);transition:opacity 1400ms var(--ease-enter) 1100ms,transform 1400ms var(--ease-enter) 1100ms,background var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
+.js-motion .hero .txt>.fitlink{transition-delay:1700ms;transition-duration:1200ms}
+.js-motion .hero .freecard.hot .stamp{opacity:0;transform:rotate(-3deg) scale(1.35);transition:opacity 500ms var(--ease-enter) 2400ms,transform 500ms cubic-bezier(.3,1.4,.5,1) 2400ms}
+.js-motion .hero.seen .freecard.hot .stamp{opacity:1;transform:rotate(-3deg)}
+.js-motion .hero.seen .txt>.freecard.hot:active{transform:translate(-3px,3px);transition-delay:0ms;transition-duration:var(--dur-1)}
