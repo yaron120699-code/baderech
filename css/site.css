@@ -56,7 +56,7 @@ header.site.away{transform:translateY(-100%)}
 header.site{transition:transform 500ms var(--ease-enter),border-color var(--dur-2) var(--ease)}
 header.site .in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
 header.site .hd-end{display:flex;align-items:center;gap:12px}
-.hd-ig{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink);border-radius:2px;transition:color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
+.hd-ig{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;color:var(--ink);border-radius:2px;transition:color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
 .hd-ig .dot{fill:var(--marker);transition:fill var(--dur-2) var(--ease)}
 .hd-ig:hover{color:var(--forest)}
 .hd-ig:hover .dot{fill:var(--forest)}
