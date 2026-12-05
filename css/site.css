@@ -51,6 +51,10 @@ section{scroll-margin-top:76px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:var(--z-safe-area);background:var(--paper)}
 .metabar{background:var(--ink);color:var(--on-forest-2);font-size:12px;font-weight:500;letter-spacing:var(--track-label)}
 .metabar .in{height:32px;display:flex;align-items:center;justify-content:space-between}
+.metabar .mb-end{display:flex;align-items:center;gap:8px}
+.metabar .mb-ig{color:var(--on-forest);text-decoration:underline;text-decoration-color:var(--marker);text-underline-offset:3px;line-height:32px;white-space:nowrap}
+.metabar .mb-ig:hover{color:var(--marker)}
+.metabar .mb-ig:focus-visible{outline:2px solid var(--marker);outline-offset:2px}
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:var(--z-header);background:rgba(247,246,241,.94);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--ink);transition:transform var(--dur-3) var(--ease)}
 header.site.away{transform:translateY(-100%)}
 header.site{transition:transform 500ms var(--ease-enter),border-color var(--dur-2) var(--ease)}
@@ -257,7 +261,7 @@ footer.site .logo{font-size:22px}
   .diptych{position:static}
 }
 @media (max-width:560px){
-  .metabar .in span+span{display:none}
+  .metabar .mb-note{display:none}
   header.site .in{height:60px}
   header.site .btn{padding:0 14px;font-size:14px}
   .hero h1{font-size:clamp(46px,13.4vw,60px);line-height:round(up,1.08em,var(--u))}
