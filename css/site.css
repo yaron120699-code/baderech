@@ -73,6 +73,9 @@ header.site .btn{min-height:44px;padding:0 18px;font-size:15px}
 .ruled{--u:32px;position:relative;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--u) - 1px),rgba(216,213,203,.6) calc(var(--u) - 1px) var(--u));background-position:0 var(--rule-y,0px)}
 .ruled [data-rule]{position:relative}
 .hero .label{line-height:var(--u)}
+/* התווית בפתיחה: גדולה ובדיו. בטלפון בשתי שורות, כל אחת על קו */
+.hero .label{font-size:19px;letter-spacing:.02em;color:var(--ink)}
+.hero .label::before{width:32px;height:2px}
 .hero .lead,.hero .body{line-height:var(--u)}
 .hero{padding-block:72px 72px}
 .hero .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--s5);align-items:start}
@@ -265,6 +268,10 @@ footer.site .logo{font-size:22px}
 }
 @media (max-width:560px){
   .metabar .in span+span{display:none}
+  .hero .label{align-items:flex-start}
+  .hero .label::before{margin-top:calc(var(--u)/2 - 1px)}
+  .hero .label .t>span:not(.sep){display:block}
+  .hero .label .sep{display:none}
   header.site .in{height:60px}
   header.site .btn{padding:0 14px;font-size:14px}
   .hero h1{font-size:clamp(46px,13.4vw,60px);line-height:round(up,1.08em,var(--u))}
