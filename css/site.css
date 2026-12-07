@@ -184,6 +184,21 @@ header.site .btn{min-height:44px;padding:0 18px;font-size:15px}
 .diptych figcaption{font-size:30px;transform:rotate(-2deg);transform-origin:right center}
 .diptych .sub{grid-column:1/-1;font-size:15px;color:var(--graphite);border-top:var(--rule);padding-top:12px}
 
+/* ---------- עידן, במילים שלו ---------- */
+.voice{padding-block:var(--s6);border-top:var(--rule)}
+.voice .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s4) var(--s5);align-items:start}
+.voice .head{display:flex;flex-direction:column;gap:20px}
+.voice .log{border:var(--frame);padding-top:22px}
+.voice .logrow .v{font-size:clamp(19px,1.8vw,23px)}
+.voice .after{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3) var(--s4)}
+.voice blockquote{margin:0;max-width:30ch;font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,38px);line-height:1.3;border-top:var(--rule-open);padding-top:22px}
+.voice blockquote cite{display:block;font-family:var(--body);font-style:normal;font-weight:400;font-size:14px;color:var(--graphite);margin-top:12px}
+.js-motion .voice .log.seen .logrow:nth-child(2){transition-delay:150ms}
+.js-motion .voice .log.seen .logrow:nth-child(3){transition-delay:450ms}
+.js-motion .voice .log.seen .logrow:nth-child(4){transition-delay:750ms}
+.js-motion .voice .log.seen .logrow:nth-child(5){transition-delay:1050ms}
+@media (max-width:960px){.voice .in{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- מה לוקחים ---------- */
 .outcomes{padding-block:var(--s6);background:var(--paper-2)}
 .outcomes .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s5)}
