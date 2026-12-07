@@ -3,7 +3,7 @@
 // Deploy → Manage deployments → עיפרון → Version: New version → Deploy.
 // הוראות מלאות: fit/SETUP-FIT.md
 
-var HEADERS = ['code', 'submitted_at', 'verdict', 'clicked', 'stage', 'why', 'stuck', 'change', 'seek', 'f2f', 'commit', 'source', 'id', 'name'];
+var HEADERS = ['code', 'submitted_at', 'verdict', 'clicked', 'stage', 'why', 'stuck', 'change', 'seek', 'f2f', 'commit', 'source', 'id', 'name', 'phone'];
 
 function sheetWithHeaders_() {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
@@ -50,9 +50,11 @@ function doPost(e) {
         var codes = sheet.getRange(2, codeCol, last - 1, 1).getValues();
         for (var i = codes.length - 1; i >= 0; i--) {
           if (String(codes[i][0]) === String(data.code)) {
-            // שם ממסך התוצאה: נכתב לעמודה name ולא נרשם כלחיצה.
+            // שם וטלפון ממסך התוצאה: נכתבים לעמודות name ו-phone ולא נרשמים כלחיצה.
             if (data.action === 'name') {
-              sheet.getRange(i + 2, head.indexOf('name') + 1).setValue(String(data.name || '').slice(0, 60));
+              if (data.name) sheet.getRange(i + 2, head.indexOf('name') + 1).setValue(String(data.name).slice(0, 60));
+              // גרש בהתחלה, כדי שגוגל שיטס לא יהפוך 050... למספר ויאבד את האפס.
+              if (data.phone) sheet.getRange(i + 2, head.indexOf('phone') + 1).setValue("'" + String(data.phone).slice(0, 20));
               break;
             }
             var cell = sheet.getRange(i + 2, clickCol);

@@ -183,9 +183,9 @@ function submitFit(v){
 function trackClick(action){
   if(CODE) post({type:'click', code:CODE, action:action});
 }
-// שם (לא חובה) ממסך התוצאה. נשלח כ-click כדי שגם גרסה ישנה של הסקריפט לא תיצור שורה חדשה.
-function saveName(name){
-  if(CODE) post({type:'click', code:CODE, action:'name', name:name});
+// שם וטלפון (לא חובה) ממסך התוצאה. נשלח כ-click כדי שגם גרסה ישנה של הסקריפט לא תיצור שורה חדשה.
+function saveName(name,phone){
+  if(CODE) post({type:'click', code:CODE, action:'name', name:name, phone:phone});
 }
 
 function waLink(kind){
@@ -223,9 +223,11 @@ function renderResult(){
       '<a class="btn ghost" data-track="calendar" href="'+CAL+'" target="_blank" rel="noopener">או לקבוע שיחה קצרה ישירות <span class="arr">←</span></a>'+
       '<p class="small">נפתחת הודעה מוכנה בוואטסאפ. אפשר לשנות אותה. אני עונה בעצמי, בדרך כלל עוד באותו יום.</p></div>';
   }
-  html+='<form class="who" id="who" novalidate><label class="label" for="whoName">רוצה שאדע מי מילא? לא חובה.</label>'+
-    '<div class="who-row"><input id="whoName" name="name" type="text" autocomplete="given-name" maxlength="60" placeholder="שם">'+
+  html+='<form class="who" id="who" novalidate><span class="label">רוצה שאחזור אליך? לא חובה.</span>'+
+    '<div class="who-row"><label class="sr" for="whoName">שם</label><input id="whoName" name="name" type="text" autocomplete="given-name" maxlength="60" placeholder="שם">'+
+    '<label class="sr" for="whoPhone">טלפון</label><input id="whoPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="טלפון" dir="ltr">'+
     '<button class="btn ghost" type="submit">שמירה</button></div>'+
+    '<p class="small">הפרטים מגיעים רק אליי, כדי שאוכל לחזור אליך. אפשר לבקש שאמחק אותם בכל רגע.</p>'+
     '<p class="small" id="whoMsg" role="status" hidden>תודה, שמרתי.</p></form>';
   html+='<button class="reset" id="reset">למחוק את התשובות ולהתחיל מחדש</button></div>';
   app.innerHTML=html;
@@ -235,8 +237,9 @@ function renderResult(){
   document.getElementById('who').onsubmit=function(e){
     e.preventDefault();
     var name=document.getElementById('whoName').value.trim().slice(0,60);
-    if(!name) return;
-    saveName(name);
+    var phone=document.getElementById('whoPhone').value.replace(/[^\d+\-\s]/g,'').trim().slice(0,20);
+    if(!name&&!phone) return;
+    saveName(name,phone);
     document.getElementById('whoMsg').hidden=false;
   };
   focusHead();
