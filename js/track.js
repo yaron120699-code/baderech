@@ -3,10 +3,10 @@
    נשלח לשני מקומות:
    1. Vercel Web Analytics (va 'event'). אם התוכנית לא כוללת אירועים מותאמים, Vercel פשוט מתעלם.
    2. הגיליון ״בדרך - fit״, ללשונית ״אירועים״, דרך אותו Apps Script.
-      כבוי עד שירון מעדכן את הסקריפט (fit/apps-script.gs) ופורס גרסה חדשה. אז משנים ל-true.
+      פעיל מ-7.12.2026. דורש שהגרסה העדכנית של fit/apps-script.gs פרוסה (מטפלת ב-type:'event').
    בדפדפן במצב בדיקה (?me=1) לא נשלח כלום. */
 (function(){
-  var SHEET_EVENTS_ON=false;
+  var SHEET_EVENTS_ON=true;
   var ENDPOINT='https://script.google.com/macros/s/AKfycbxHb8v9OwSYn3RxBpwQewbEqruxgm-vFaaMdyYKgFZbwooa9_wr0cUqVIp-T1QLth_7/exec';
   var sent={};
   function src(){try{return new URLSearchParams(location.search).get('src')||''}catch(e){return ''}}
