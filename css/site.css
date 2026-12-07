@@ -188,6 +188,11 @@ header.site .btn{min-height:44px;padding:0 18px;font-size:15px}
 .voice{padding-block:var(--s6);border-top:var(--rule)}
 .voice .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s4) var(--s5);align-items:start}
 .voice .head{display:flex;flex-direction:column;gap:20px}
+.voice .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.voice .pics figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.voice .pics .ph{display:block;overflow:hidden;background:var(--paper-2);aspect-ratio:630/596}
+.voice .pics img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.voice .pics figcaption{font-size:30px;transform:rotate(-2deg);transform-origin:right center}
 .voice .log{border:var(--frame);padding-top:22px}
 .voice .logrow .v{font-size:clamp(19px,1.8vw,23px)}
 .voice .after{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3) var(--s4)}
