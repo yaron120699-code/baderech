@@ -190,7 +190,7 @@ header.site .btn{min-height:44px;padding:0 18px;font-size:15px}
 .voice{padding-block:var(--s6);border-top:var(--rule)}
 .voice .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s4) var(--s5);align-items:start}
 .voice .head{display:flex;flex-direction:column;gap:20px}
-.voice .diptych{--ar:630/596;position:static;margin-top:8px}
+.voice .diptych{--ar:3/4;position:static;margin-top:8px}
 .voice .diptych:not(.is-compare) .ph{aspect-ratio:var(--ar)}
 .voice .log{border:var(--frame);padding-top:22px}
 .voice .logrow .v{font-size:clamp(19px,1.8vw,23px)}
