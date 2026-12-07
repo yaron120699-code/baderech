@@ -173,6 +173,8 @@ header.site .btn{min-height:44px;padding:0 18px;font-size:15px}
 .story .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
 .story .txt{display:flex;flex-direction:column;gap:22px}
 .story .txt .body{max-width:56ch}
+.story .also{font-family:var(--display);font-weight:700;font-size:clamp(21px,2.2vw,26px);line-height:1.35;color:var(--ink);padding-inline-start:16px;border-inline-start:2px solid var(--forest)}
+.voice .body a{color:inherit;text-decoration-color:var(--forest);text-underline-offset:4px}
 .story blockquote{margin:12px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(24px,2.8vw,32px);line-height:1.35;border-top:var(--rule-open);padding-top:22px}
 .story blockquote cite{display:block;font-family:var(--body);font-style:normal;font-weight:400;font-size:14px;color:var(--graphite);margin-top:12px}
 .diptych{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:sticky;top:96px}
