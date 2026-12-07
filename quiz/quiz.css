@@ -237,3 +237,7 @@ a[href*="instagram.com"]{unicode-bidi:plaintext}
   .prog i.now::after{animation:none}
   .res>.q-rv,.res>.q-rv .tool,.res>.q-rv .chk,.res>.q-rv .debrief,.res>.q-rv .meter i{opacity:1;transform:none;transition:none}
 }
+
+/* פנייה לירון מראש התוצאה (7.12.2026) */
+.ask-top{font-size:15px;color:var(--body);margin:6px 0 0}
+.ask-top a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--forest);text-underline-offset:4px}

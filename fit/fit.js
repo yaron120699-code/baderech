@@ -189,8 +189,8 @@ function saveName(name){
 }
 
 function waLink(kind){
-  var msg = kind==='ask' ? 'היי ירון, מילאתי את שאלון ההתאמה ויש לי שאלה:' : 'היי ירון, מילאתי את שאלון ההתאמה ואשמח לדבר.';
-  if(CODE) msg += (kind==='ask' ? '\n\n' : ' ') + '(קוד: '+CODE+')';
+  var msg = kind==='ask' ? 'היי ירון, מילאתי את בדיקת ההתאמה ויש לי שאלה:' : 'היי ירון, מילאתי את בדיקת ההתאמה ואשמח לקבוע את השיחה הקצרה.';
+  if(CODE) msg += (kind==='ask' ? '\n\n' : '\n') + 'מספר הבדיקה שלי: '+CODE;
   return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 }
 
@@ -221,7 +221,7 @@ function renderResult(){
       '<div class="heard"><span class="label">מה שמעתי ממך</span><ul>'+s.map(function(x){return '<li>'+esc(x.a)+'</li>'}).join('')+'</ul></div>'+
       '<div class="ctas"><a class="btn" data-track="whatsapp" href="'+waLink('send')+'" target="_blank" rel="noopener">לשלוח לירון בוואטסאפ <span class="arr">←</span></a>'+
       '<a class="btn ghost" data-track="calendar" href="'+CAL+'" target="_blank" rel="noopener">או לקבוע שיחה קצרה ישירות <span class="arr">←</span></a>'+
-      '<p class="small">נפתחת הודעה קצרה בוואטסאפ. אפשר לשנות אותה לפני ששולחים.</p></div>';
+      '<p class="small">נפתחת הודעה מוכנה בוואטסאפ. אפשר לשנות אותה. אני עונה בעצמי, בדרך כלל עוד באותו יום.</p></div>';
   }
   html+='<form class="who" id="who" novalidate><label class="label" for="whoName">רוצה שאדע מי מילא? לא חובה.</label>'+
     '<div class="who-row"><input id="whoName" name="name" type="text" autocomplete="given-name" maxlength="60" placeholder="שם">'+

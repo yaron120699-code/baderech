@@ -123,6 +123,8 @@ const Q = [
     ledger:"אבל הייתי שם בשבילה כל הזמן."}}
 ];
 const FIT = "/fit?src=quiz";
+const WA_YARON = "972505494326";
+function waYaron(name){ return "https://wa.me/"+WA_YARON+"?text="+encodeURIComponent("היי ירון, עשיתי את המבדק ויצא לי ״"+name+"״. רציתי לשאול מה עושים עם זה."); }
 const IG = "https://www.instagram.com/baderech_/";
 
 // ---------- רישום לגיליון "בדרך - מבדק" (Apps Script נפרד, הקוד ב-quiz/apps-script.gs) ----------
@@ -227,6 +229,7 @@ function result(main,sec,peek){
       <h2>${esc(p.line)}</h2>
       <p class="mirror">${esc(p.mirror)}</p>
       ${peek?'':secHtml}
+      ${peek?'':`<p class="ask-top">רוצה לשמוע מה אני רואה בדפוס הזה? <a href="${waYaron(p.name)}" target="_blank" rel="noopener" data-act="whatsapp_yaron_top">תשלח לי אותו בוואטסאפ</a></p>`}
     </div>
 
     <div class="sec">
@@ -275,8 +278,9 @@ function result(main,sec,peek){
       <p class="tease">${esc(K.tease)}</p>
       <h3>לבדוק את זה ביחד, לא רק לקרוא על זה?</h3>
       <p>כלים אפשר לקרוא. את הרגע שבו אתה קופא, רק מישהו שעומד לידך בשטח רואה.</p><p>בדרך הוא ליווי אישי של ארבעה חודשים, במפגשים בחוץ, על מה שתוקע אותך עם נשים, וגם בכל מקום אחר. מעט אנשים בכל פעם.</p>
-      <a class="btn" href="${FIT}" data-act="fit">בדיקת התאמה <span class="arr">←</span></a>
-      <p class="small" style="color:rgba(247,246,241,.7)">או פשוט תכתוב לי באינסטגרם מה יצא לך: <a href="${IG}" data-act="instagram" target="_blank" rel="noopener" style="color:var(--clay)">baderech_</a></p>
+      <a class="btn" href="${waYaron(p.name)}" data-act="whatsapp_yaron" target="_blank" rel="noopener">לשלוח לירון מה יצא לי <span class="arr">←</span></a>
+      <p class="small" style="color:rgba(247,246,241,.7)">נפתחת הודעה מוכנה בוואטסאפ. אפשר לשנות אותה. אני עונה בעצמי, בדרך כלל עוד באותו יום.</p>
+      <p class="small" style="color:rgba(247,246,241,.7)">מעדיף לענות קודם על כמה שאלות? <a href="${FIT}" data-act="fit" style="color:var(--clay)">לבדיקת התאמה</a> · או באינסטגרם: <a href="${IG}" data-act="instagram" target="_blank" rel="noopener" style="color:var(--clay)"><bdi dir="ltr">baderech_</bdi></a></p>
     </div>
 
     <div class="sec all">
