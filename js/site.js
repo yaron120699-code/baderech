@@ -27,8 +27,10 @@
      ״היום״ למטה, ״אז״ מעליה וחתוכה מימין. --pos = מיקום הקו מהשמאל, באחוזים, ושווה לחלק של ״היום״.
      שליטה: גרירה בעכבר או באצבע (גלילה אנכית ממשיכה לעבוד), נגיעה/לחיצה קופצת לנקודה,
      ומקלדת דרך input מסוג range מוסתר, עם תווית נגישה. */
-  var dip=document.getElementById('diptych'), cmp=null, setPos=null;
-  if(dip){
+  /* כל .diptych בדף (ירון ב״מי אני״, עידן ב״במילים שלו״) מקבל השוואה משלו. cmp ו-setPos נשמרים על האלמנט. */
+  [].slice.call(document.querySelectorAll('.diptych')).forEach(function(dip){
+    var cmp=null, setPos=null;
+  {
     var thenF=dip.querySelector('figure.then'), nowF=dip.querySelector('figure.now');
     if(thenF&&nowF){
       cmp=document.createElement('div'); cmp.className='compare';
@@ -37,7 +39,7 @@
       var range=document.createElement('input');
       range.type='range'; range.min='0'; range.max='100'; range.step='1'; range.value='50';
       range.setAttribute('dir','ltr'); range.className='cmp-range';
-      range.setAttribute('aria-label','השוואה בין התמונות: אז והיום');
+      range.setAttribute('aria-label',dip.getAttribute('data-cmp-label')||'השוואה בין התמונות: אז והיום');
       var handle=document.createElement('span'); handle.className='cmp-handle'; handle.setAttribute('aria-hidden','true');
       handle.innerHTML='<span class="cmp-knob"><svg viewBox="0 0 22 12" focusable="false"><path d="M6 1 1 6l5 5M16 1l5 5-5 5"/></svg></span>';
       cmp.appendChild(range); cmp.appendChild(handle);
@@ -74,6 +76,8 @@
       cmp.addEventListener('pointercancel',function(e){endDrag(e,true)}); /* גלילה אנכית: לא משנים כלום */
     }
   }
+    dip._cmp=cmp; dip._setPos=setPos;
+  });
 
   /* הניווט העליון מסמן את החלק שבאמצע המסך (מחשב בלבד, בטלפון הניווט מוסתר) */
   var navLinks=[].slice.call(document.querySelectorAll('nav.main a[href^="#"]'));
@@ -154,8 +158,9 @@
   });
 
   /* אז / היום: מחכים ששתי התמונות ייטענו, ואז חושפים */
-  var dip=document.getElementById('diptych');
-  if(dip){
+  [].slice.call(document.querySelectorAll('.diptych')).forEach(function(dip){
+    var cmp=dip._cmp, setPos=dip._setPos;
+  {
     var imgs=[].slice.call(dip.querySelectorAll('img'));
     imgs.forEach(function(im){im.loading='eager'});
     var ready=Promise.all(imgs.map(function(im){return im.decode?im.decode().catch(function(){}):Promise.resolve()}));
@@ -185,6 +190,7 @@
     },{threshold:.3});
     dio.observe(dip);
   }
+  });
 
   /* ציר השלבים: הקו נכתב על שביל מקווקו, וכל שלב נדלק ומודגש לרגע כשהקו מגיע אליו.
      במחשב (שורה אחת): רצף בזמן, 250 + 480 × מספר השלב, כמו ב-CSS.

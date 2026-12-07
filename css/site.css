@@ -188,11 +188,8 @@ header.site .btn{min-height:44px;padding:0 18px;font-size:15px}
 .voice{padding-block:var(--s6);border-top:var(--rule)}
 .voice .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s4) var(--s5);align-items:start}
 .voice .head{display:flex;flex-direction:column;gap:20px}
-.voice .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.voice .pics figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
-.voice .pics .ph{display:block;overflow:hidden;background:var(--paper-2);aspect-ratio:630/596}
-.voice .pics img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
-.voice .pics figcaption{font-size:30px;transform:rotate(-2deg);transform-origin:right center}
+.voice .diptych{--ar:630/596;position:static;margin-top:8px}
+.voice .diptych:not(.is-compare) .ph{aspect-ratio:var(--ar)}
 .voice .log{border:var(--frame);padding-top:22px}
 .voice .logrow .v{font-size:clamp(19px,1.8vw,23px)}
 .voice .after{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3) var(--s4)}
@@ -428,7 +425,7 @@ a[href*="instagram.com"]{unicode-bidi:plaintext}
    site.js הופך את שתי התמונות לשכבות אחת על השנייה: ״היום״ למטה, ״אז״ מעליה וחתוכה מימין (ימין = אז).
    --pos הוא מיקום הקו מהשמאל, באחוזים. בלי JS נשארות שתי תמונות זו לצד זו, כמו קודם. */
 .diptych.is-compare{display:flex;flex-direction:column;gap:12px}
-.compare{--pos:50%;position:relative;width:100%;max-width:400px;aspect-ratio:2/3;overflow:hidden;background:var(--paper-2);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.compare{--pos:50%;position:relative;width:100%;max-width:400px;aspect-ratio:var(--ar,2/3);overflow:hidden;background:var(--paper-2);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .compare figure{position:absolute;inset:0;margin:0;display:block}
 .compare .ph{position:absolute;inset:0;aspect-ratio:auto}
 .compare img{pointer-events:none;-webkit-user-drag:none}
