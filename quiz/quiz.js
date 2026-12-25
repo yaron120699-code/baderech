@@ -100,7 +100,8 @@ const Q = [
     fear:"אני מתחיל לחשוב שאמרתי משהו לא בסדר.",
     tools:"אני קורא שוב את ההודעה ומנסה להבין אם היא הייתה משעממת.",
     show:"אני אחכה עם התשובה הבאה לפחות כמו שהיא חיכתה.",
-    ledger:"אני קצת נעלב. השקעתי בהודעה הזאת."}},
+    ledger:"אני קצת נעלב. השקעתי בהודעה הזאת.",
+    none:"כלום מיוחד. אני ממשיך הלאה עם החיים שלי."}},
   {q:"בישיבה בעבודה יש לך רעיון שונה ממה שכולם כבר הסכימו עליו.", a:{
     fear:"אני שותק. אם אני טועה, כולם יראו.",
     tools:"בא לי להגיד, אבל אני לא יודע איך לנסח את זה בלי להישמע נגד.",
@@ -122,6 +123,8 @@ const Q = [
     show:"אני מנסה להבין מה יש בו שאין בי.",
     ledger:"אבל הייתי שם בשבילה כל הזמן."}}
 ];
+// תשובה שלא שייכת לאף דפוס: לא נספרת בתוצאה, ונרשמת בגיליון בשם הזה.
+const NEUTRAL = {none:"ממשיך הלאה"};
 const FIT = "/fit?src=quiz";
 const WA_YARON = "972505494326";
 function waYaron(name){ return "https://wa.me/"+WA_YARON+"?text="+encodeURIComponent("היי ירון, עשיתי את המבדק ויצא לי ״"+name+"״. רציתי לשאול מה עושים עם זה."); }
@@ -177,7 +180,7 @@ function intro(){
     <p class="small">שבע שאלות · שלוש דקות · בלי הרשמה</p>
     ${has?`<div class="saved"><span class="small">כבר עשית את המבדק. יצא לך <b>${P[saved.main].name}</b>.</span><button class="link" id="mine">לראות את התוצאה שלי והימים שסימנת</button></div>`:''}
   </section>`;
-  document.getElementById("go").onclick = ()=>{state={i:0,ans:[],order:Q.map(()=>shuffle(ORDER)),result:null};question()};
+  document.getElementById("go").onclick = ()=>{state={i:0,ans:[],order:Q.map(x=>shuffle(Object.keys(x.a))),result:null};question()};
   const mine=document.getElementById("mine"); if(mine) mine.onclick=()=>{state.result=saved; result(saved.main,saved.sec)};
   toTop();
 }
@@ -206,7 +209,7 @@ function question(){
 
 function finish(){
   const c={fear:0,tools:0,show:0,ledger:0}; const first={};
-  state.ans.forEach((k,idx)=>{c[k]++; if(first[k]===undefined) first[k]=idx});
+  state.ans.forEach((k,idx)=>{if(!(k in c)) return; c[k]++; if(first[k]===undefined) first[k]=idx});
   const ranked=ORDER.slice().sort((a,b)=>c[b]-c[a]||(first[a]??99)-(first[b]??99));
   const main=ranked[0]; const sec=(c[ranked[1]]===c[ranked[0]])?ranked[1]:null;
   const code=newCode();
@@ -214,7 +217,7 @@ function finish(){
   store.set("bd_result",state.result);
   post({type:'quiz',code,id:anonId(),submitted_at:new Date().toISOString(),
     pattern:P[main].name,second:sec?P[sec].name:'',
-    answers:state.ans.map(k=>P[k].name).join(', '),source:sourceOf()});
+    answers:state.ans.map(k=>P[k]?P[k].name:NEUTRAL[k]).join(', '),source:sourceOf()});
   result(main,sec);
 }
 
