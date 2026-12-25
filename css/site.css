@@ -365,6 +365,7 @@ footer.site .logo{font-size:22px}
 .js-motion .card.seen .crow:nth-child(3){transition-delay:400ms}
 .js-motion .card.seen .crow:nth-child(4){transition-delay:550ms}
 .js-motion .card.seen .crow:nth-child(5){transition-delay:700ms}
+.js-motion .card.seen .crow:nth-child(n+6){transition-delay:850ms}
 /* ״לאורך כל הדרך״ אחרי הציר */
 .js-motion .between>*{opacity:0;transition:opacity 700ms var(--ease-enter)}
 .js-motion .between.seen>*{opacity:1}
@@ -725,6 +726,7 @@ nav.main a.cur::after{transform:none}
 .card.value b{flex:none}
 .card.value b.t{color:var(--forest);font-size:20px}
 .card.value .crow.price{margin-top:0;border-top:0;padding-top:16px}
+.card.value .cardh.sub{margin-top:24px}
 @media (max-width:560px){
   .problem .after .btn{width:100%;justify-content:space-between;margin-top:8px}
   .freecard{padding:16px 18px 14px}
