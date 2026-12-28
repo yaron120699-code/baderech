@@ -11,97 +11,46 @@ var WA_URL = 'https://wa.me/972505494326?text=';
 var IG_URL = 'https://www.instagram.com/baderech_/';
 var FIT_URL = 'https://baderech.vercel.app/fit?src=quiz-mail';
 var GIFT_URL = 'https://baderech.vercel.app/quiz?gift=';
-// אותם כלים כמו ב-quiz/quiz.js. אם משנים שם, לשנות גם כאן.
+// הפירוט של כל דפוס. הכלים עצמם נמצאים רק בדף המתנה באתר.
 var GIFTS = {
   "הפחד": {
     "key": "fear",
-    "tease": "השבוע תגלה שה״לא״ קטן ממה שחשבת. מה שלא תגלה לבד: למה הגוף עדיין קופא ברגע האמת, גם כשהראש כבר יודע. את זה רואים רק מהצד.",
     "line": "אתה יודע מה להגיד. אתה פשוט לא אומר.",
-    "tools": [
-      [
-        "תקטין את ה״לא״",
-        "לפני שאתה ניגש, תשאל את עצמך: מה הכי גרוע שיקרה בעשר השניות הבאות? כמעט תמיד התשובה היא ״היא תגיד לא תודה״. זה הכול.",
-        "תכתוב את זה לעצמך פעם אחת. ״לא תודה״ נראה הרבה פחות מפחיד על נייר."
-      ],
-      [
-        "תחליט מראש, לא ברגע",
-        "הוויכוח בראש קורה כי אתה מחליט בזמן אמת. תקבע כלל לפני שאתה יוצא מהבית, ואז רק תבצע.",
-        "״אם יש קשר עין פעמיים, אני אומר משפט אחד.״"
-      ],
-      [
-        "המשפט הראשון לא צריך להיות חכם",
-        "מה שעוצר אותך הוא לא המילים, זה הצעד. תגיד את מה שאתה רואה, והשיחה תמשיך מעצמה או שלא.",
-        "״ראיתי את הספר שלך. שווה לקרוא?״"
-      ]
-    ]
+    "mirror": "אתה קורא נכון את הרגע. אתה רואה את המבט, ולפעמים אפילו יודע שהיא מעוניינת. אבל בין לדעת לבין לעשות יש משהו שעוצר אותך. זה לא חוסר מיומנות. זה המחיר שאתה מדמיין ל״לא״.",
+    "why": "הראש מתייחס לדחייה כאילו היא אומרת משהו עליך. בפועל, ״לא״ אומר בעיקר שזה לא התאים עכשיו. ככל שאתה מחכה יותר, ה״לא״ בראש גדל, והאמיתי נשאר קטן.",
+    "tease": "השבוע תגלה שה״לא״ קטן ממה שחשבת. מה שלא תגלה לבד: למה הגוף עדיין קופא ברגע האמת, גם כשהראש כבר יודע. את זה רואים רק מהצד."
   },
   "הכלים": {
     "key": "tools",
-    "tease": "הכלים פותחים שיחה. השלב הבא הוא לקרוא אותה: לדעת אם היא מעוניינת, ומתי לקחת את זה הלאה. את זה לומדים מול אנשים אמיתיים, לא מטקסט.",
     "line": "אתה רוצה. אתה פשוט לא יודע איך.",
-    "tools": [
-      [
-        "הערה, לא שאלה",
-        "שאלות כמו ״מה את עושה בחיים?״ מרגישות כמו ראיון. הערה על מה שקורה עכשיו פותחת שיחה אמיתית.",
-        "״יש פה יותר אנשים שמחכים לקפה מאשר כאלה ששותים אותו.״"
-      ],
-      [
-        "שאלה עם דעה",
-        "תן לה משהו לענות עליו. ניחוש קטן עליה, שהיא יכולה לתקן, מעניין יותר משאלה פתוחה.",
-        "״את נראית כמו מישהי שמזמינה תמיד אותו דבר. נכון?״"
-      ],
-      [
-        "חוט אחד",
-        "כשהיא עונה, אל תחפש נושא חדש. תיקח מילה אחת ממה שהיא אמרה, ותמשיך ממנה.",
-        "היא: ״חזרתי עכשיו מטיול.״ אתה: ״טיול כזה שנחים בו, או כזה שצריך חופש ממנו?״"
-      ]
-    ]
+    "mirror": "לא חסר לך אומץ. חסר לך מה להגיד אחרי ה״היי״, ואיך לקרוא אם היא מעוניינת. וזו החדשה הטובה: זה נלמד, כמו כל מיומנות.",
+    "why": "לא כל קיפאון הוא פחד. מי שלא תרגל, נתקע. ומי שנתקע, מפסיק לנסות, וככה גם לא מתרגל. המעגל נשבר מתרגול קטן, לא מעוד ביטחון.",
+    "tease": "הכלים פותחים שיחה. השלב הבא הוא לקרוא אותה: לדעת אם היא מעוניינת, ומתי לקחת את זה הלאה. את זה לומדים מול אנשים אמיתיים, לא מטקסט."
   },
   "ההצגה": {
     "key": "show",
-    "tease": "כשמפסיקים להופיע, נשארת שאלה: מי אתה כשאתה לא מנסה להרשים? זה החלק המעניין באמת, והוא לא נגמר בשבוע.",
     "line": "אתה שם. אבל עסוק בלהיראות טוב.",
-    "tools": [
-      [
-        "מתעניין, לא מרשים",
-        "תשאל משהו שאתה באמת רוצה לדעת עליה. לא כדי להיראות מתעניין, אלא כי זה מעניין אותך.",
-        "״מה גרם לך לבחור דווקא בזה?״"
-      ],
-      [
-        "בלי הסיפור שתמיד עובד",
-        "לכל אחד יש סיפור או בדיחה שהוא שולף. תוותר עליהם פעם אחת, ותראה מה קורה כשאין לך מה להופיע איתו.",
-        "במקום הסיפור: ״אין לי מושג מה להגיד עכשיו, וזה די מצחיק.״"
-      ],
-      [
-        "תודה בשטות קטנה",
-        "משהו קטן ולא מושלם עליך מוריד את הלחץ משניכם. זה הופך את השיחה לשיחה, ולא להופעה.",
-        "״אני גרוע בדיוק בזה.״"
-      ]
-    ]
+    "mirror": "אתה ניגש, מדבר, לפעמים אפילו מצליח. אבל חלק גדול מהראש שלך בודק איך אתה נראה מהצד. ככה קשה להתחבר, כי היא מדברת עם הגרסה שאתה מציג.",
+    "why": "להרשים זה בעצם לבקש אישור. וכשמחכים לאישור, אי אפשר באמת להקשיב. הניצחון הוא לא להיראות טוב. הוא להיות מעניין, כי אתה מתעניין.",
+    "tease": "כשמפסיקים להופיע, נשארת שאלה: מי אתה כשאתה לא מנסה להרשים? זה החלק המעניין באמת, והוא לא נגמר בשבוע."
   },
   "החשבון": {
     "key": "ledger",
-    "tease": "להגיד מה אתה רוצה זה רק ההתחלה. השאלה הגדולה יותר היא למה בכלל למדת שקרבה צריך להרוויח.",
     "line": "אתה נחמד. ומחכה שזה ישתלם.",
-    "tools": [
-      [
-        "תגיד מה אתה רוצה",
-        "משפט אחד ישיר שווה יותר מעשר טובות. הוא מסוכן יותר, וזה בדיוק מה שהופך אותו לאמיתי.",
-        "״אני נהנה לדבר איתך. בא לי לראות אותך שוב.״"
-      ],
-      [
-        "טובה בלי חשבון",
-        "לפני שאתה עושה משהו בשבילה, תשאל: הייתי עושה את זה גם אם זה לא יוביל לשום דבר? אם לא, תוותר עליו או תגיד מה אתה רוצה.",
-        "״אני מסיע אותך כי בא לי, לא כי אני מצפה למשהו.״ ואם זה לא נכון, אל תסיע."
-      ],
-      [
-        "לא להסכים פעם אחת",
-        "דעה אמיתית, בנימוס. ״לא מסכים״ לא מרחיק, הוא מראה שיש פה מישהו.",
-        "״האמת? הסרט הזה שעמם אותי.״"
-      ]
-    ]
+    "mirror": "אתה נותן, עוזר ומקשיב, ובשקט מקווה שזה יקנה לך קרבה. רק שלא אמרת לה מה אתה רוצה. אז כשזה לא קורה, נשארת תחושה של ״נתתי ולא קיבלתי״.",
+    "why": "נחמדות עם חשבון מרגישה לצד השני כמו לחץ, גם כשהיא לא יודעת להסביר למה. ומשיכה צריכה מישהו מולה: עם רצון, עם דעה, עם גבול.",
+    "tease": "להגיד מה אתה רוצה זה רק ההתחלה. השאלה הגדולה יותר היא למה בכלל למדת שקרבה צריך להרוויח."
   }
 };
+
+// באנר ברוחב מלא. טבלה ולא div, כדי שייראה אותו דבר בכל תוכנות המייל.
+function banner_(href, bg, color, title, sub) {
+  return '<table role="presentation" dir="rtl" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr>' +
+    '<td bgcolor="' + bg + '" style="background:' + bg + ';border:2px solid #1C1B18;text-align:right">' +
+    '<a href="' + href + '" style="display:block;padding:18px 20px;color:' + color + ';text-decoration:none">' +
+    '<span style="display:block;font:700 22px/1.3 Georgia,serif;color:' + color + '">' + title + ' &larr;</span>' +
+    '<span style="display:block;font-size:15px;line-height:1.5;color:' + color + '">' + sub + '</span></a></td></tr></table>';
+}
 
 // להריץ פעם אחת מהעורך, כדי ש-Google יבקש אישור לשלוח מיילים. לא שולח כלום.
 function authorizeMail() {
@@ -126,32 +75,29 @@ function sendGift_(sheet, head, data) {
     var g = GIFTS[name];
     if (!g) return 'no_pattern';
     var link = GIFT_URL + g.key;
-    var wa = WA_URL + encodeURIComponent('היי ירון, קיבלתי את הכלים ל״' + name + '״. תשלח לי את שבעת הימים?');
-    var text = 'הדפוס המרכזי שלך: ' + name + '\n' + g.line + '\n\n' +
-      g.tools.map(function (t, k) { return (k + 1) + '. ' + t[0] + '\n' + t[1] + '\n' + t[2]; }).join('\n\n') +
-      '\n\nתתחיל מאחד. השבוע.\n\n---\n' + g.tease +
-      '\n\nיש לזה המשך: שבעה ימים בשטח, משימה קטנה אחת ביום, בדיוק לדפוס שלך. תכתוב לי ואשלח לך:\n' + wa +
-      '\n\nבאינסטגרם אני כותב על רגעים כאלה: ' + IG_URL +
-      '\nלבדוק אם הליווי מתאים לך: ' + FIT_URL +
-      '\nהמתנה באתר: ' + link + '\n\nירון, בדרך.';
-    var html = '<div dir="rtl" style="text-align:right;background:#F7F6F1;color:#3B3A35;font:17px/1.65 Heebo,Arial,sans-serif;padding:28px 20px">' +
+    var wa = WA_URL + encodeURIComponent('היי ירון, עשיתי את המבדק ויצא לי ״' + name + '״. רציתי לשאול אותך משהו.');
+    var text = 'הדפוס המרכזי שלך: ' + name + '\n' + g.line + '\n\n' + g.mirror +
+      '\n\nלמה זה קורה\n' + g.why +
+      '\n\nהמתנה שלך, שלושה כלים בדיוק לזה:\n' + link +
+      '\n\n' + g.tease +
+      '\n\nלכתוב לי בוואטסאפ: ' + wa + '\nבאינסטגרם: ' + IG_URL + '\nבדיקת התאמה לליווי: ' + FIT_URL + '\n\nירון, בדרך.';
+    var html = '<div dir="rtl" style="text-align:right;background:#F7F6F1;color:#3B3A35;font:17px/1.65 Heebo,Arial,sans-serif;padding:28px 18px">' +
       '<div style="max-width:520px;margin:0 auto">' +
-      '<p style="margin:0;font-size:14px;color:#5E5D56">הדפוס המרכזי שלך: ' + esc_(name) + '</p>' +
-      '<h1 style="margin:6px 0 20px;font:700 26px/1.25 Georgia,serif;color:#1C1B18">' + esc_(g.line) + '</h1>' +
-      g.tools.map(function (t, k) {
-        return '<div style="border-top:1px solid #D8D5CB;padding:16px 0"><b style="color:#1C1B18">' + (k + 1) + '. ' + esc_(t[0]) + '</b><br>' +
-          esc_(t[1]) + '<p style="margin:10px 0 0;background:#EFEDE6;padding:10px 12px;color:#1C1B18">' + esc_(t[2]) + '</p></div>';
-      }).join('') +
-      '<p style="border-top:2px solid #1C1B18;padding-top:16px;color:#1C1B18"><b>תתחיל מאחד. השבוע.</b></p>' +
-      '<div style="background:#1F3D2B;color:#F7F6F1;padding:26px 22px;margin:24px 0">' +
-      '<p style="margin:0 0 18px;font:700 20px/1.5 Georgia,serif;color:#F7F6F1">' + esc_(g.tease) + '</p>' +
-      '<p style="margin:0 0 18px;color:#F7F6F1"><b>יש לזה המשך:</b> שבעה ימים בשטח, משימה קטנה אחת ביום, בדיוק לדפוס שלך. תכתוב לי ואשלח לך.</p>' +
-      '<a href="' + wa + '" style="display:block;background:#F7F6F1;color:#1C1B18;font-weight:bold;font-size:18px;text-align:center;text-decoration:none;padding:16px">לקבל את שבעת הימים בוואטסאפ</a></div>' +
-      '<p style="margin:0 0 10px">באינסטגרם אני כותב על רגעים כאלה: <a href="' + IG_URL + '" style="color:#1F3D2B;font-weight:bold"><bdi dir="ltr">baderech_</bdi></a></p>' +
-      '<p style="margin:0 0 10px">רוצה לבדוק אם הליווי מתאים לך? <a href="' + FIT_URL + '" style="color:#1F3D2B;font-weight:bold">לבדיקת התאמה</a></p>' +
-      '<p style="margin:0 0 22px">לשמור לאחר כך: <a href="' + link + '" style="color:#1F3D2B">המתנה באתר</a></p>' +
-      '<p style="margin:0">ירון, בדרך.</p></div></div>';
-    MailApp.sendEmail({ to: email, subject: 'שלושה כלים ל״' + name + '״', body: text, htmlBody: html, name: 'ירון · בדרך' });
+      '<p style="margin:0;font-size:15px;color:#5E5D56">הדפוס המרכזי שלך</p>' +
+      '<h1 style="margin:0 0 8px;font:900 54px/1.1 Georgia,serif;color:#1F3D2B">' + esc_(name) + '</h1>' +
+      '<p style="margin:0 0 18px"><span style="background:#EBCBB0;font:700 23px/1.5 Georgia,serif;color:#1C1B18;padding:2px 6px">' + esc_(g.line) + '</span></p>' +
+      '<p style="margin:0 0 20px;font-size:18px;color:#1C1B18">' + esc_(g.mirror) + '</p>' +
+      '<div style="border-top:2px solid #1C1B18;padding:16px 0 24px"><b style="font-size:19px;color:#1C1B18">למה זה קורה</b><br>' + esc_(g.why) + '</div>' +
+      '<div style="background:#ECE8DD;border:2px solid #1C1B18;padding:24px 20px;text-align:center;margin:0 0 28px">' +
+      '<img src="https://baderech.vercel.app/images/gift.png" width="110" height="103" alt="מתנה" style="display:block;margin:0 auto 10px">' +
+      '<p style="margin:0 0 16px;font:700 26px/1.3 Georgia,serif;color:#1C1B18">שלושה כלים ל״' + esc_(name) + '״</p>' +
+      '<a href="' + link + '" style="display:block;background:#1C1B18;color:#F7F6F1;font-weight:bold;font-size:19px;text-decoration:none;padding:16px">לפתוח את המתנה</a></div>' +
+      '<p style="margin:0 0 22px;font:700 20px/1.5 Georgia,serif;color:#1C1B18">' + esc_(g.tease) + '</p>' +
+      banner_(wa, '#1F3D2B', '#F7F6F1', 'לכתוב לי בוואטסאפ', 'אני עונה בעצמי.') +
+      banner_(IG_URL, '#EBCBB0', '#1C1B18', 'בדרך באינסטגרם', 'שם אני כותב על רגעים כאלה.') +
+      banner_(FIT_URL, '#F7F6F1', '#1C1B18', 'בדיקת התאמה לליווי', '7 שאלות, כ-2 דקות.') +
+      '<p style="margin:20px 0 0">ירון, בדרך.</p></div></div>';
+    MailApp.sendEmail({ to: email, subject: 'המתנה שלך: שלושה כלים ל״' + name + '״', body: text, htmlBody: html, name: 'ירון · בדרך' });
     cell.setValue(email);
     return 'sent';
   }

@@ -284,3 +284,5 @@ a[href*="instagram.com"]{unicode-bidi:plaintext}
   .q-rv.in .gift-art .lid{animation:lid 1100ms cubic-bezier(.34,1.3,.64,1) 700ms both}
   @keyframes lid{0%,100%{transform:none}45%{transform:translateY(-7px) rotate(5deg)}}
 }
+.pattern.xl{font-size:clamp(52px,15vw,64px)}
+.res-h .mirror{font-size:18px;margin-top:4px}
