@@ -7,11 +7,15 @@
 
 var HEADERS = ['code', 'submitted_at', 'pattern', 'second', 'answers', 'clicked', 'source', 'id', 'email'];
 
+var WA_URL = 'https://wa.me/972505494326?text=';
+var IG_URL = 'https://www.instagram.com/baderech_/';
+var FIT_URL = 'https://baderech.vercel.app/fit?src=quiz-mail';
 var GIFT_URL = 'https://baderech.vercel.app/quiz?gift=';
 // אותם כלים כמו ב-quiz/quiz.js. אם משנים שם, לשנות גם כאן.
 var GIFTS = {
   "הפחד": {
     "key": "fear",
+    "tease": "השבוע תגלה שה״לא״ קטן ממה שחשבת. מה שלא תגלה לבד: למה הגוף עדיין קופא ברגע האמת, גם כשהראש כבר יודע. את זה רואים רק מהצד.",
     "line": "אתה יודע מה להגיד. אתה פשוט לא אומר.",
     "tools": [
       [
@@ -33,6 +37,7 @@ var GIFTS = {
   },
   "הכלים": {
     "key": "tools",
+    "tease": "הכלים פותחים שיחה. השלב הבא הוא לקרוא אותה: לדעת אם היא מעוניינת, ומתי לקחת את זה הלאה. את זה לומדים מול אנשים אמיתיים, לא מטקסט.",
     "line": "אתה רוצה. אתה פשוט לא יודע איך.",
     "tools": [
       [
@@ -54,6 +59,7 @@ var GIFTS = {
   },
   "ההצגה": {
     "key": "show",
+    "tease": "כשמפסיקים להופיע, נשארת שאלה: מי אתה כשאתה לא מנסה להרשים? זה החלק המעניין באמת, והוא לא נגמר בשבוע.",
     "line": "אתה שם. אבל עסוק בלהיראות טוב.",
     "tools": [
       [
@@ -75,6 +81,7 @@ var GIFTS = {
   },
   "החשבון": {
     "key": "ledger",
+    "tease": "להגיד מה אתה רוצה זה רק ההתחלה. השאלה הגדולה יותר היא למה בכלל למדת שקרבה צריך להרוויח.",
     "line": "אתה נחמד. ומחכה שזה ישתלם.",
     "tools": [
       [
@@ -119,9 +126,14 @@ function sendGift_(sheet, head, data) {
     var g = GIFTS[name];
     if (!g) return 'no_pattern';
     var link = GIFT_URL + g.key;
+    var wa = WA_URL + encodeURIComponent('היי ירון, קיבלתי את הכלים ל״' + name + '״. תשלח לי את שבעת הימים?');
     var text = 'הדפוס המרכזי שלך: ' + name + '\n' + g.line + '\n\n' +
       g.tools.map(function (t, k) { return (k + 1) + '. ' + t[0] + '\n' + t[1] + '\n' + t[2]; }).join('\n\n') +
-      '\n\nתתחיל מאחד. השבוע.\n\nגם כאן: ' + link + '\n\nירון, בדרך.';
+      '\n\nתתחיל מאחד. השבוע.\n\n---\n' + g.tease +
+      '\n\nיש לזה המשך: שבעה ימים בשטח, משימה קטנה אחת ביום, בדיוק לדפוס שלך. תכתוב לי ואשלח לך:\n' + wa +
+      '\n\nבאינסטגרם אני כותב על רגעים כאלה: ' + IG_URL +
+      '\nלבדוק אם הליווי מתאים לך: ' + FIT_URL +
+      '\nהמתנה באתר: ' + link + '\n\nירון, בדרך.';
     var html = '<div dir="rtl" style="text-align:right;background:#F7F6F1;color:#3B3A35;font:17px/1.65 Heebo,Arial,sans-serif;padding:28px 20px">' +
       '<div style="max-width:520px;margin:0 auto">' +
       '<p style="margin:0;font-size:14px;color:#5E5D56">הדפוס המרכזי שלך: ' + esc_(name) + '</p>' +
@@ -131,8 +143,14 @@ function sendGift_(sheet, head, data) {
           esc_(t[1]) + '<p style="margin:10px 0 0;background:#EFEDE6;padding:10px 12px;color:#1C1B18">' + esc_(t[2]) + '</p></div>';
       }).join('') +
       '<p style="border-top:2px solid #1C1B18;padding-top:16px;color:#1C1B18"><b>תתחיל מאחד. השבוע.</b></p>' +
-      '<p style="font-size:14px"><a href="' + link + '" style="color:#1F3D2B">לפתוח את המתנה באתר</a></p>' +
-      '<p>ירון, בדרך.</p></div></div>';
+      '<div style="background:#1F3D2B;color:#F7F6F1;padding:26px 22px;margin:24px 0">' +
+      '<p style="margin:0 0 18px;font:700 20px/1.5 Georgia,serif;color:#F7F6F1">' + esc_(g.tease) + '</p>' +
+      '<p style="margin:0 0 18px;color:#F7F6F1"><b>יש לזה המשך:</b> שבעה ימים בשטח, משימה קטנה אחת ביום, בדיוק לדפוס שלך. תכתוב לי ואשלח לך.</p>' +
+      '<a href="' + wa + '" style="display:block;background:#F7F6F1;color:#1C1B18;font-weight:bold;font-size:18px;text-align:center;text-decoration:none;padding:16px">לקבל את שבעת הימים בוואטסאפ</a></div>' +
+      '<p style="margin:0 0 10px">באינסטגרם אני כותב על רגעים כאלה: <a href="' + IG_URL + '" style="color:#1F3D2B;font-weight:bold"><bdi dir="ltr">baderech_</bdi></a></p>' +
+      '<p style="margin:0 0 10px">רוצה לבדוק אם הליווי מתאים לך? <a href="' + FIT_URL + '" style="color:#1F3D2B;font-weight:bold">לבדיקת התאמה</a></p>' +
+      '<p style="margin:0 0 22px">לשמור לאחר כך: <a href="' + link + '" style="color:#1F3D2B">המתנה באתר</a></p>' +
+      '<p style="margin:0">ירון, בדרך.</p></div></div>';
     MailApp.sendEmail({ to: email, subject: 'שלושה כלים ל״' + name + '״', body: text, htmlBody: html, name: 'ירון · בדרך' });
     cell.setValue(email);
     return 'sent';
