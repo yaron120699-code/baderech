@@ -247,10 +247,40 @@ a[href*="instagram.com"]{unicode-bidi:plaintext}
 .get ul,.gift ul{margin:6px 0 0;padding-right:20px;color:var(--ink)}
 .get li,.gift li{padding:3px 0}
 .get li::marker,.gift li::marker{color:var(--forest)}
-.gift ul{margin:0;font-weight:500}
+.gift ul{margin:0;font-weight:500;font-size:18px}
 .gift form{display:grid;gap:10px}
 .gift form[hidden]{display:none}
 .gift input{width:100%;font:400 17px/1.4 var(--sans);color:var(--ink);background:#FBFAF6;border:1px solid #CFCBC0;border-radius:2px;padding:13px 14px;text-align:left}
 .gift .toast:empty{display:none}
 .btn[disabled]{opacity:.55;cursor:default}
 .r2 .ex{margin-top:8px;font-size:15px;font-weight:400;background:var(--paper2);padding:10px 12px;border-radius:2px}
+
+/* הדגשה (28.12.2026): בעיה ופתרון, המתנה, ובדיקת ההתאמה */
+.ps{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ps>div{padding:20px 0;display:grid;gap:8px}
+.ps-s{border-top:1px solid var(--line)}
+.ps .k{font-size:16px;font-weight:700;color:var(--graphite)}
+.ps .ps-s .k{color:var(--forest)}
+.ps p{font-family:var(--serif);font-weight:900;font-size:clamp(25px,7vw,31px);line-height:1.3;color:var(--ink);text-wrap:balance}
+.ps .ps-p p{font-weight:700}
+.ps .ex{font:400 17px/1.55 var(--sans);background:var(--paper2);padding:12px 14px;margin-top:6px}
+.gift-art{color:var(--ink);display:block}
+.gift-art .rib{fill:var(--clay)}
+.gift-art.big{width:120px;height:112px}
+.gift-art.sm{width:62px;height:58px;float:left;margin:2px 8px 0 0}
+.gift-art .lid{transform-origin:110px 52px}
+.gift{background:var(--sand);border:2.5px solid var(--ink);padding:26px 20px 22px;gap:16px}
+.gift .gift-art{margin:0 auto}
+.gift-h{text-align:center;display:grid;gap:4px}
+.gift-h .hw{font-size:34px}
+.gift-h h3{font-weight:900;font-size:clamp(28px,8vw,36px);line-height:1.15}
+.gift .btn{font-size:18px;padding:17px 18px}
+.gift .btn.ghost{background:var(--paper)}
+.fitbox{padding:30px 22px;gap:16px}
+.fitbox h3{font-weight:900;font-size:clamp(28px,8vw,36px);line-height:1.18}
+.fitbox p{font-size:18px}
+.fitbox .btn{font-size:20px;font-weight:700;padding:20px 22px}
+@media (prefers-reduced-motion:no-preference){
+  .q-rv.in .gift-art .lid{animation:lid 1100ms cubic-bezier(.34,1.3,.64,1) 700ms both}
+  @keyframes lid{0%,100%{transform:none}45%{transform:translateY(-7px) rotate(5deg)}}
+}

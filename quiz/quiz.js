@@ -149,7 +149,7 @@ function intro(){
     <h1><span class="ln">מפחד,</span> <span class="ln">או פשוט לא יודע?</span></h1>
     <p class="lead">רוב התוכן על דייטינג מניח שכולם תקועים באותו מקום. <span class="mk">זה לא נכון.</span></p>
     <p>יש מי שיודע בדיוק מה להגיד ולא אומר, ויש מי שפשוט לא יודע מה להגיד. שבע סיטואציות, רובן עם נשים וחלקן לא, יעזרו לך לראות איפה אתה.</p>
-    <div class="get"><span class="lab">מה תקבל בסוף</span><ul><li><b>הדפוס המרכזי שלך.</b> אחד, לא רשימה.</li><li><b>מתנה: שלושה כלים קטנים</b> בדיוק בשבילו.</li></ul></div>
+    <div class="get">${giftSvg('sm')}<span class="lab">מה תקבל בסוף</span><ul><li><b>הדפוס המרכזי שלך.</b> אחד, לא רשימה.</li><li><b>מתנה: שלושה כלים קטנים</b> בדיוק בשבילו.</li></ul></div>
     <p class="hw">תענה מה שהיית עושה באמת.</p>
     <button class="btn full" id="go">בוא נתחיל</button>
     <p class="small">שבע שאלות · שלוש דקות</p>
@@ -196,6 +196,8 @@ function finish(){
   result(main);
 }
 
+// ציור קווי של מתנה, באותו סגנון של האיורים בדף הבית: קו דיו וסרט חימר.
+const giftSvg=c=>`<svg class="gift-art ${c}" viewBox="0 0 120 112" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M18 52h84v52H18z" fill="#FBFAF6"/><path class="rib" d="M52 52h16v52H52z"/><g class="lid"><path d="M10 34h100v18H10z" fill="#FBFAF6"/><path class="rib" d="M52 34h16v18H52z"/><path class="rib" d="M60 34C44 34 28 28 31 16c3-11 23-7 29 18z"/><path class="rib" d="M60 34c16 0 32-6 29-18-3-11-23-7-29 18z"/></g></svg>`;
 const toolHtml=(t,k)=>`<div class="tool"><span class="n">${k+1}</span><div><b>${esc(t.t)}</b><p>${esc(t.d)}</p><p class="ex">${esc(t.ex)}</p></div></div>`;
 
 function result(main,peek){
@@ -207,18 +209,19 @@ function result(main,peek){
       <h2>${esc(p.line)}</h2>
     </div>
 
-    <div class="sec">
-      <div class="r2"><span class="k">הבעיה</span><p>${esc(S.problem)}</p></div>
-      <div class="r2 with"><span class="k">הפתרון</span><div><p>${esc(T.t)}.</p><p class="ex">${esc(T.ex)}</p></div></div>
+    <div class="ps">
+      <div class="ps-p"><span class="k">הבעיה</span><p>${esc(S.problem)}</p></div>
+      <div class="ps-s"><span class="k">הפתרון</span><p><span class="mk">${esc(T.t)}.</span></p><p class="ex">${esc(T.ex)}</p></div>
     </div>
 
     ${peek?`<button class="btn ghost" id="backRes">חזרה לתוצאה שלי</button>`:`
     <div class="task gift">
-      <div class="task-h"><b>המתנה: שלושה כלים ל״${p.name}״</b></div>
+      ${giftSvg('big')}
+      <div class="gift-h"><span class="hw">יש לי מתנה בשבילך</span><h3>שלושה כלים ל״${p.name}״</h3></div>
       <ul>${p.tools.map(t=>`<li>${esc(t.t)}</li>`).join("")}</ul>
-      <p class="small">דף אחד, עם משפט לדוגמה לכל כלי. איך לשלוח לך?</p>
-      <a class="btn full" href="${waGift(p.name)}" data-act="whatsapp_gift" target="_blank" rel="noopener">לקבל בוואטסאפ</a>
-      <button class="btn ghost full" id="mailOpen" aria-expanded="false" aria-controls="mailForm">לקבל במייל</button>
+      <p>דף אחד, עם דוגמה לכל כלי. <b>איך לשלוח לך?</b></p>
+      <a class="btn full" href="${waGift(p.name)}" data-act="whatsapp_gift" target="_blank" rel="noopener">לקבל את המתנה בוואטסאפ</a>
+      <button class="btn ghost full" id="mailOpen" aria-expanded="false" aria-controls="mailForm">לקבל את המתנה במייל</button>
       <form id="mailForm" novalidate hidden>
         <label class="small" for="mail">לאיזו כתובת?</label>
         <input id="mail" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="120" placeholder="name@gmail.com">
@@ -229,9 +232,10 @@ function result(main,peek){
       <p class="small" id="waNote">בוואטסאפ נפתחת הודעה מוכנה, ואני שולח לך את המתנה בעצמי, בדרך כלל עוד באותו יום.</p>
     </div>
 
-    <div class="green">
+    <div class="green fitbox">
+      <h3>רוצה לבדוק אם הליווי מתאים לך?</h3>
       <p>כלים אפשר לקרוא. את הרגע שבו אתה קופא, רק מישהו שעומד לידך בשטח רואה.</p>
-      <a class="btn" href="${FIT}" data-act="fit">לבדיקת התאמה לליווי <span class="arr">←</span></a>
+      <a class="btn" href="${FIT}" data-act="fit">לבדיקת התאמה <span class="arr">←</span></a>
     </div>
 
     <div class="sec all">
@@ -284,7 +288,7 @@ async function sendGift(email,code){
 function giftPage(main){
   const p=P[main];
   app.innerHTML=`<section class="screen res">
-    <div class="res-h"><span class="lab">המתנה שלך</span><span class="pattern">${p.name}</span><h2>${esc(p.line)}</h2></div>
+    <div class="res-h">${giftSvg('big')}<span class="lab">המתנה שלך</span><span class="pattern">${p.name}</span><h2>${esc(p.line)}</h2></div>
     <div class="sec"><span class="lab">שלושה כלים</span>${p.tools.map(toolHtml).join("")}</div>
     <p class="hw">תתחיל מאחד. השבוע.</p>
   </section>`;
