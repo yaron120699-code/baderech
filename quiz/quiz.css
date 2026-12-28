@@ -241,3 +241,16 @@ a[href*="instagram.com"]{unicode-bidi:plaintext}
 /* פנייה לירון מראש התוצאה (7.12.2026) */
 .ask-top{font-size:15px;color:var(--body);margin:6px 0 0}
 .ask-top a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--forest);text-underline-offset:4px}
+
+/* מתנה קטנה (28.12.2026): מה תקבל, בעיה ופתרון, ושליחה בוואטסאפ או במייל */
+.get{border-top:2px solid var(--ink);padding-top:12px}
+.get ul,.gift ul{margin:6px 0 0;padding-right:20px;color:var(--ink)}
+.get li,.gift li{padding:3px 0}
+.get li::marker,.gift li::marker{color:var(--forest)}
+.gift ul{margin:0;font-weight:500}
+.gift form{display:grid;gap:10px}
+.gift form[hidden]{display:none}
+.gift input{width:100%;font:400 17px/1.4 var(--sans);color:var(--ink);background:#FBFAF6;border:1px solid #CFCBC0;border-radius:2px;padding:13px 14px;text-align:left}
+.gift .toast:empty{display:none}
+.btn[disabled]{opacity:.55;cursor:default}
+.r2 .ex{margin-top:8px;font-size:15px;font-weight:400;background:var(--paper2);padding:10px 12px;border-radius:2px}
